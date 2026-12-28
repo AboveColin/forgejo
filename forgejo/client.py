@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import socket
 from collections.abc import Mapping
 from types import TracebackType
@@ -110,7 +109,7 @@ class ForgejoClient:
                 timeout=self._timeout,
                 ssl=self._verify_ssl,
             )
-        except asyncio.TimeoutError as err:
+        except TimeoutError as err:
             raise ForgejoConnectionError(f"Timeout talking to {url.host}") from err
         except (aiohttp.ClientError, socket.gaierror) as err:
             raise ForgejoConnectionError(f"Cannot reach {url.host}: {err}") from err
